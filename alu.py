@@ -15,11 +15,11 @@ def Add(ac : int , operand: int) -> int :
     """Add operand to AC with 16-bit wrap-around."""
     return to_16bit(to_16bit(ac) + to_16bit(operand)) 
 
-def Subt(ac: int , oprand: int) -> int :
+def Subt(ac: int , operand: int) -> int :
     """Subtract operand from AC (AC - operand) with 16 -bit wrap-around."""
     return to_16bit(to_16bit(ac) - to_16bit(operand))
 
-def Mul(ac: int , operand: int ) -> int :
+def Mult(ac: int , operand: int ) -> int :
     """Multipy AC by operand (AC * operand) with 16-bit wrap-around."""
     return to_16bit(to_16bit(ac) * to_16bit(operand)) 
 
