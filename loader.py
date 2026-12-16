@@ -177,5 +177,5 @@ def load_program(souce_text):
         else:
             raise LoadError(f"Line {num}: Invalid instruction or directive '{operation}'")      
 
-    return memory, symbol_table             
+    return memory, symbol_table , cleaned            
 
