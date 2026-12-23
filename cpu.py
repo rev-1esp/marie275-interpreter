@@ -100,7 +100,7 @@ def run_cpu(memory,inputs,cleaned,trace=False):
             running = False
         if trace:
             trace_list.append((steps,PC_before,instruction,AC,PC,output_value))
-   return trace_list
+    return trace_list
 
 
 
