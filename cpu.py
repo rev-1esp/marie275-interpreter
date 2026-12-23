@@ -6,7 +6,7 @@ def read_data(memory,operand,line_number):
         error (line_number,"Reading an instruction as data")
     return memory[operand]
 
-def run_cpu(memory,inputs,cleaned):
+def run_cpu(memory,inputs,cleaned,trace=False):
     #the registers:
     AC=0
     PC=0
@@ -14,9 +14,12 @@ def run_cpu(memory,inputs,cleaned):
     running = True
     steps=0
     line_number=1
+    trace_list=[]
 #fetch:
     while running: 
         steps+=1
+        output_value=None
+        
         if steps > 100000:
             error(line_number,"Too many steps")
 
@@ -30,7 +33,7 @@ def run_cpu(memory,inputs,cleaned):
         current = memory[PC]
         if type(current)== int:
             error(line_number,"Executing data")
-        
+        PC_before=PC
         PC+=1
         #Decode:
         instruction = current[0]
@@ -91,10 +94,13 @@ def run_cpu(memory,inputs,cleaned):
 
         elif instruction=="Output":
             print(AC)
+            output_value=AC
 
         elif instruction=="Halt":
             running = False
-
+        if trace:
+            trace_list.append((steps,PC_before,instruction,AC,PC,output_value))
+   return trace_list
 
 
 
