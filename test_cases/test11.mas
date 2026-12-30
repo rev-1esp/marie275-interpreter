@@ -1,0 +1,8 @@
+/ Input: none
+/ Test 11: 16bit division overflow (-32768 /-1 wraps to -32768)
+        Load A
+        Div B
+        Output
+        Halt
+A,      Dec -32768
+B,      Dec -1

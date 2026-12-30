@@ -1,0 +1,14 @@
+/ Input: 0
+/ Test 12: a loop that runs zero times and prints nothing
+        Input
+        Store N 
+Loop,   Load  N
+        Skipcond 800
+        Jump Done
+        Output
+        Subt One
+        Store N 
+        Jump Loop 
+Done,   Halt
+N,      Dec 0
+One,    Dec 1

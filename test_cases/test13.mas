@@ -1,0 +1,6 @@
+/ Input: none
+/ Test 13: label that is a hex number + mixed case instructions
+        load A 
+        output 
+        halt
+A,      dec 11

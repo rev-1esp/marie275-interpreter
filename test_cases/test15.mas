@@ -1,0 +1,4 @@
+/ Input: none
+/ Test 15: load time error unkown instruction
+       Foo X
+       Halt
