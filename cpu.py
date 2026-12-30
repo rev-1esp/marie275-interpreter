@@ -1,9 +1,14 @@
 import alu 
 def error(line_number,message):
     raise RuntimeError("Error (line "+str(line_number)+"): "+message)
+    
 def read_data(memory,operand,line_number):
+    if operand < 0 or operand >= 4096:
+        error(line_number,"Operand out of range")
+        
     if type(memory[operand]) != int:
         error (line_number,"Reading an instruction as data")
+        
     return memory[operand]
 
 def run_cpu(memory,inputs,cleaned,trace=False):
@@ -24,7 +29,7 @@ def run_cpu(memory,inputs,cleaned,trace=False):
             error(line_number,"Too many steps")
 
         if PC < 0 or PC >= 4096:
-           error(line_number,"Executing data")
+           error(line_number,"PC out of range")
 
         if PC<len(cleaned):
             line_number = cleaned[PC][0]
@@ -33,6 +38,7 @@ def run_cpu(memory,inputs,cleaned,trace=False):
         current = memory[PC]
         if type(current)== int:
             error(line_number,"Executing data")
+            
         PC_before=PC
         PC+=1
         #Decode:
@@ -42,6 +48,7 @@ def run_cpu(memory,inputs,cleaned,trace=False):
     #store\load :
         if instruction=="Load":
             AC=read_data(memory,operand,line_number)
+            
         elif instruction=="Store":
             memory[operand]=AC
 #############################################################
@@ -59,6 +66,7 @@ def run_cpu(memory,inputs,cleaned,trace=False):
             num=read_data(memory,operand,line_number)
             if num==0:
                 error(line_number,"Division by zero")
+                
             AC=alu.Div(AC,num)
 #################################################################
     #logic operations: (not\ or \and)
@@ -82,14 +90,17 @@ def run_cpu(memory,inputs,cleaned,trace=False):
         elif instruction=="Skipcond":
             if operand == "000" and AC < 0 :
                 PC+=1
+                
             elif operand == "400" and AC == 0 :
                 PC+=1
+                
             elif operand == "800" and AC > 0 :
                 PC+=1
 
         elif instruction=="Input":
             if len(inputs)==0:
                 error(line_number,"No input left")
+                
             AC=inputs.pop(0)
 
         elif instruction=="Output":
@@ -98,8 +109,10 @@ def run_cpu(memory,inputs,cleaned,trace=False):
 
         elif instruction=="Halt":
             running = False
+            
         if trace:
             trace_list.append((steps,PC_before,instruction,AC,PC,output_value))
+            
     return trace_list
 
 
