@@ -28,7 +28,7 @@ def Div(ac: int , operand :int ) -> int :
     a=to_16bit(ac) 
     b=to_16bit(operand) 
     if b == 0 :
-        raise ZeroDivisionError("Runtime Error: Division by zero in ALU.")
+        raise ZeroDivisionError("Runtime Error: division by zero in ALU.")
     quotient = int (a / b)
     return to_16bit (quotient) 
 
