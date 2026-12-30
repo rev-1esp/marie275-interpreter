@@ -6,8 +6,8 @@ we need to check if they are valid or not
 """
 
 the_correct_instructions = {
-    "Load","Store","Add","Subt","Clear","Mult","Div","And","Or"
-    ,"Input","Output","Jump","Skipcond","Halt","Not"
+    "load":"Load","store":"Store","add":"Add","subt":"Subt","clear":"Clear","mult":"Mult","div":"Div","and":"And","or":"Or"
+    ,"input":"Input","output":"Output","jump":"Jump","skipcond":"Skipcond","halt":"Halt","not":"Not"
 }
 
 """
@@ -15,7 +15,7 @@ This set down is used to just clearfy the instructions
 that don't have operands
 """
 without_operands = {
-    "Clear","Halt","Input","Output","Not"
+    "clear","halt","input","output","not"
 }
 
 """ 
@@ -61,9 +61,10 @@ def parse_line(num,code_part):
     else:
         label = None
         rest= code_part
+
     parts = rest.split()
     operation = parts[0]    
-
+    op_lower = operation.lower()
     if len(parts)== 1:
         operand = None
     elif len(parts) == 2:
@@ -71,10 +72,10 @@ def parse_line(num,code_part):
     else:
         raise LoadError(f"Line {num}: Too many operands in '{code_part}'") 
 
-    if operation in without_operands and operand is not None:
+    if op_lower in without_operands and operand is not None:
         raise LoadError(f"Line {num}: '{operation}' does not take an operand")
 
-    if operation not in without_operands and operand is None:
+    if op_lower not in without_operands and operand is None:
         raise LoadError(f"Line {num}: '{operation}' requires an operand")
 
     return label, operation, operand
@@ -125,7 +126,7 @@ def build_symbol_table(cleaned_lines):
         label ,operation, operand = parse_line(num, code_part)     
 
         if label is not None:
-            if label in the_correct_instructions or label.upper() in the_way_to_store:
+            if label.lower() in the_correct_instructions or label.upper() in the_way_to_store:
                 raise LoadError(f"Line {num}: Label '{label}' cannot be a reserved instruction or directive")
 
             if label in symbol_table:
@@ -148,17 +149,20 @@ def load_program(souce_text):
     memory: list = [0] * 4096
 
     for num, address, label, operation, operand in parsed_lines:
+        op_lower = operation.lower()
         if operation.upper() in the_way_to_store:
             memory[address] = parse_number(num, operation, operand)
 
-        elif operation in the_correct_instructions:
-            if operation in without_operands:
-                memory[address] = (operation, None)
+        elif op_lower in the_correct_instructions:
+            canonical_op = the_correct_instructions[op_lower]
+            
+            if op_lower in without_operands:
+                memory[address] = (canonical_op, None)
 
-            elif operation == "Skipcond":
+            elif canonical_op == "Skipcond":
                 if operand not in valid_skipcond:
                     raise LoadError(f"Line {num}: Invalid Skipcond condition '{operand}'")
-                memory[address] = (operation, operand)   
+                memory[address] = (canonical_op, operand)   
 
             else:
                 if operand in symbol_table:
@@ -172,7 +176,7 @@ def load_program(souce_text):
                     if not (0 <= target <= 4095):
                         raise LoadError(f"Line {num}: Address '{operand}' out of memory range (0-4095)")
 
-                memory[address] = (operation, target)
+                memory[address] = (canonical_op, target)
 
         else:
             raise LoadError(f"Line {num}: Invalid instruction or directive '{operation}'")      
