@@ -49,7 +49,7 @@ def main():
         print (f"Error (line 0): {e}",file=sys.stderr)
         sys.exit(1)
     except RuntimeError as e:
- 
+        sys.stdout.flush()
         print (str(e),file=sys.stderr)
         sys.exit(1)      
 
