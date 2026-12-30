@@ -145,7 +145,7 @@ def load_program(souce_text):
         raise LoadError("Program is empty (no instructions or data found)")
 
     symbol_table, parsed_lines = build_symbol_table(cleaned)
-    memory = [0] * 4096
+    memory: list = [0] * 4096
 
     for num, address, label, operation, operand in parsed_lines:
         if operation.upper() in the_way_to_store:
